@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="index.css">
+        <link rel="shortcut icon" href="favicon/favicon.ico" type="image/x-icon">
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <link rel="stylesheet"
+              href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="index.js" type="module"></script>
+        <title>An Overview about me</title>
+    </head>
+
+    <body x-data="portfolio">
+        <header class="">
+            <section class="nav">
+                <nav>
+                    <ul
+                        class="flex flex-col p-12 gap-6 z-50 text-white font-semibold h-screen w-max fixed justify-center">
+                        <template x-for="item in data.nav_items">
+                            <li>
+                                <a :href="`#${item.id}`"
+                                   class="hover:text-white group rounded-full backdrop-blur shadow-lg shadow-black/30 w-12 h-12 px-3 overflow-hidden flex hover:justify-start justify-items-center gap-12 hover:gap-2 items-center  hover:bg-sky-500 transition-all duration-500"
+                                   :class="`hover:w-${item.needed_width} ` + (active_nav_item == item.id ? `text-white justify-start gap-2 bg-sky-500` : 'text-sky-900 bg-white')"
+                                   @click="(e) => active_nav_item = item.id">
+                                    <span class="material-symbols-outlined" x-text="item.icon"></span>
+                                    <span class="text-nowrap opacity-0 group-hover:opacity-100 transition-opacity"
+                                          x-text="item.label"></span>
+                                </a>
+                            </li>
+                        </template>
+                    </ul>
+                </nav>
+            </section>
+            <section class="hero relative h-screen p-64 gap-6 flex flex-col before:block before:z-20 before:absolute before:top-0 before:right-0 before:bottom-0 before:left-0 before:mix-blend-multiply  before:-inset-1 before:-skew-y-[40deg] before:bg-pink-500 after:block after:z-20 after:absolute after:top-0 after:right-0 after:bottom-0 after:left-0 after:mix-blend-multiply  after:-inset-1 after:skew-y-[40deg] after:bg-cyan-500 overflow-hidden"
+                     id="home">
+                <h1 x-text="data.head.author" class="text-slate-100 text-8xl font-semibold z-30"></h1>
+                <h2 class="text-slate-100 text-6xl font-medium z-30">
+                    <template x-for="char in autotyperTrace">
+                        <span x-text="char"
+                              :class=" char === writerCursorChar ? 'text-white' : 'text-white uppercase'"></span>
+                    </template>
+                </h2>
+                <template x-for="(cap, index) in data.head.caps">
+                    <div x-cloak x-show="activeBgIndex == index"
+                         :class="`absolute top-0 right-0 bottom-0 left-0 bg-cover bg-no-repeat -z-${index + 1} bg-[url('${cap.bg}')]`"
+                         x-transition x-transition.delay.80ms x-transition.duration.2000ms>
+                    </div>
+                </template>
+            </section>
+            <section class="about min-h-screen p-64 py-20 flex flex-col gap-16" id="about">
+                <h1 class="text-8xl underline decoration-sky-500">About</h1>
+                <div class="profile flex gap-12">
+                    <img :src="data.about.profile.img" alt="" width="350" height="auto" class="rounded-[20px]">
+                    <div class="flex flex-col gap-6">
+                        <h3 x-text="data.about.profile.main_title" class="text-4xl"></h3>
+                        <p x-text="data.about.profile.vision" class="text-xl leading-relaxed"></p>
+                        <p x-text="data.about.intro"
+                           class="text-md leading-relaxed border-b-2 border-slate-300/30 pb-6">
+                        </p>
+                        <address class="text-lg font-normal not-italic flex flex-col gap-2">
+                            <template x-for="info in data.about.profile.address">
+                                <div class="flex gap-2">
+                                    <label class="font-semibold" x-text="info.label + ':'"></label>
+                                    <template x-if="info.type != 'tel' &&  info.type != 'email'">
+                                        <span x-text="info.value"></span>
+                                    </template>
+                                    <template x-if="info.type == 'tel'">
+                                        <a :href="`tel:${info.value}`" x-text="info.value"></a>
+                                    </template>
+                                    <template x-if="info.type == 'email'">
+                                        <a :href="`mailto:${info.value}`" x-text="info.value"></a>
+                                    </template>
+                                </div>
+                            </template>
+                        </address>
+                    </div>
+                </div>
+            </section>
+        </header>
+        <main>
+            <section class="skills min-h-screen p-64 py-20 flex flex-col gap-16" id="skills">
+                <h1 class="text-8xl underline decoration-sky-500">Skills</h1>
+                <h2 x-text="data.skills.intro" class="text-2xl font-light leading-relaxed"></h2>
+                <div class="flex justify-between gap-12">
+                    <template x-for="skill_group in data.skills.groups">
+                        <ul class="flex flex-col gap-6 w-full">
+                            <template x-for="skill in skill_group">
+                                <li>
+                                    <div class="flex justify-between">
+                                        <p x-text="skill.label" class="text-sky-300 font-medium"></p>
+                                        <p x-text="skill.value + '%'" class="text-sky-300 font-semibold"></p>
+                                    </div>
+                                    <div class="skill-scale h-4"
+                                         :class="`bg-gradient-to-r from-sky-300 from-${skill.value}%  via-slate-200 via-${skill.value}%  to-slate-100 to-100%`">
+                                    </div>
+                                </li>
+                            </template>
+                        </ul>
+                    </template>
+                </div>
+            </section>
+            <section class="resume min-h-screen p-64 py-20 flex flex-col gap-16" id="resume">
+                <h1 class="text-8xl underline decoration-sky-500">Resume</h1>
+                <p x-text="data.resume_intro.intro" class="leading-relaxed text-2xl"></p>
+                <div class="flex justify-between flex-wrap gap-12">
+                    <section class="resume-xps flex flex-col basis-1 gap-12 w-full">
+                        <h3 x-text="data.resume_xps.heading" class="text-4xl font-normal text-nowrap"></h3>
+                        <template x-for="xp in data.resume_xps.xps">
+                            <div
+                                 class="xp flex flex-col gap-6 border-l-2 border-sky-300 ps-6 relative flex flex-col gap-6">
+                                <div
+                                     class="rounded-full ring-offset-2 ring-2 ring-sky-300 w-2 h-2 bg-sky-400 absolute -left-[5px] -top-[5px]">
+                                </div>
+                                <h4 x-text="xp.at" class="text-xl text-sky-900 font-semibold"></h4>
+                                <template x-for="period in xp.periods">
+                                    <div class="xp_period flex flex-col gap-2">
+                                        <p x-text="period.duration" class="text-sky-800 font-medium text-md"></p>
+                                        <ul>
+                                            <template x-for="stop in period.journey">
+                                                <li class="journey flex flex-col gap-2">
+                                                    <p x-text="stop.position"
+                                                       class="mb-2 text-sky-800 font-normal text-md"></p>
+                                                    <ul
+                                                        class="journey_stop flex flex-col gap-2 list-disc text-slate-500 ms-4">
+                                                        <template x-for="task in stop.tasks">
+                                                            <li x-text="task" class=""></li>
+                                                        </template>
+                                                    </ul>
+                                                </li>
+                                            </template>
+                                        </ul>
+                                    </div>
+                                </template>
+                            </div>
+                        </template>
+                    </section>
+                    <section class="summaries flex flex-col basis-1/2 gap-12">
+                        <h3 x-text="data.resume_summaries.heading" class="text-4xl font-normal"></h3>
+                        <ul class="flex flex-col gap-12">
+                            <template x-for="summary in data.resume_summaries.summaries">
+                                <li class="summary border-l-2 border-sky-300 ps-6 relative flex flex-col gap-4">
+                                    <div
+                                         class="rounded-full ring-offset-2 ring-2 ring-sky-300 w-2 h-2 bg-sky-400 absolute -left-[4.5px] -top-[4.5px]">
+                                    </div>
+                                    <h4 x-text="summary.heading" class="text-lg text-sky-900 font-semibold"></h4>
+                                    <h5 x-text="summary.subtitle" class="text-sky-800 font-normal text-md"></h5>
+                                    <ul class="summary-subjects flex flex-col gap-2 ms-2 list-disc text-slate-500 ms-4">
+                                        <template x-for="subject in summary.subjects">
+                                            <li class="subject" x-text="subject"></li>
+                                        </template>
+                                    </ul>
+                                </li>
+                            </template>
+                        </ul>
+                    </section>
+                    <section class="education flex flex-col gap-12 basis-1/1">
+                        <h3 x-text="data.resume_education.heading" class="text-4xl font-normal"></h3>
+                        <ul class="flex gap-12">
+                            <template x-for="education_stop in data.resume_education.journey">
+                                <li
+                                    class="education-stop border-l-2 border-sky-300 ps-6 relative flex flex-col gap-2 basis-1/2">
+                                    <div
+                                         class="rounded-full ring-offset-2 ring-2 ring-sky-300 w-2 h-2 bg-sky-400 absolute -left-[4.5px] -top-[4.5px]">
+                                    </div>
+                                    <h4 x-text="education_stop.period" class="text-sky-800 font-normal text-md">
+                                    </h4>
+                                    <h5 x-text="education_stop.heading" class="text-lg text-sky-900 font-semibold">
+                                    </h5>
+                                    <h6 x-text="education_stop.subtitle"></h6>
+                                    <p x-text="education_stop.project" class="text-slate-500 font-normal"></p>
+                                </li>
+                            </template>
+                        </ul>
+                    </section>
+                </div>
+            </section>
+            <section class="project min-h-screen p-64 py-20 flex flex-col gap-16" id="projects">
+                <h1 class="text-8xl underline decoration-sky-500">Projects</h1>
+                <h3 x-text="data.projects.heading"></h3>
+                <ul class="flex justify-between gap-12">
+                    <template x-for="project in data.projects">
+                        <li class="project">
+                            <img :src="project.cover" alt="" width="250" height="auto">
+                            <h4 x-text="project.title"></h4>
+                            <span x-text="project.type"></span><br>
+                            <span x-text="project.at"></span>
+                        </li>
+                    </template>
+                </ul>
+            </section>
+        </main>
+        <footer></footer>
+        <script src="https://unpkg.com/alpinejs" defer></script>
+    </body>
+
+</html>

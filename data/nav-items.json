@@ -1,0 +1,32 @@
+[
+    {
+        "id": "home",
+        "label": "Home",
+        "icon": "home",
+        "needed_width": 28
+    },
+    {
+        "id": "about",
+        "label": "About",
+        "icon": "person",
+        "needed_width": 28
+    },
+    {
+        "id": "skills",
+        "label": "Skills",
+        "icon": "school",
+        "needed_width": 28
+    },
+    {
+        "id": "resume",
+        "label": "Resume",
+        "icon": "inventory",
+        "needed_width": 32
+    },
+    {
+        "id": "projects",
+        "label": "My Projects",
+        "icon": "gallery_thumbnail",
+        "needed_width": 40
+    }
+]

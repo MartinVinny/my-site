@@ -1,0 +1,23 @@
+{
+    "heading": "Education",
+    "journey": [
+        {
+            "heading": "License technique (LT)",
+            "period": "October 2019 - June 2020",
+            "subtitle": "Information: Software option. Industrial Technical Institute,Tripoli,Lebanon",
+            "project": "just gaming"
+        },
+        {
+            "heading": "Technique Superior (TS2)",
+            "period": "October 2017- June 2019",
+            "subtitle": "Information: Software option. Industrial Technical Institute,Tripoli,Lebanon",
+            "project": "furniture management"
+        },
+        {
+            "heading": "Baccalaureate Technique (BT3)",
+            "period": "October 2016- June 2017",
+            "subtitle": "Business. S.U.C. (sidoon universal college) ,Tripoli,Lebanon",
+            "project": null
+        }
+    ]
+}

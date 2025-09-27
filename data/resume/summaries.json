@@ -1,0 +1,39 @@
+{
+    "heading": "Profile Overview",
+    "summaries": [
+        {
+            "heading": "SKILLS, INTERESTS & EXTRACURRICULAR ACTIVITIES",
+            "subtitle": "Distinctive leadership and team work skills. Punctual and reliable. Eager to learn and to develop own and others skills. Possesses high sense of responsibility and commitment.",
+            "subjects": [
+                "Experienced with Microsoft Word, Excel, PowerPoint and access",
+                "Very good knowledge in Internet applications and tools, visual basic, WordPress, shopify, framework (Laravel 8(MVC), Bootstrap 5,flex,sass)",
+                "Languages: Arabic: Native, good in English and French"
+            ]
+        },
+        {
+            "heading": "WORKSHOPS",
+            "subtitle": "Attending workshops in",
+            "subjects": [
+                "Adobe Photoshop",
+                "Unity",
+                "Maya (Autodesk)"
+            ]
+        },
+        {
+            "heading": "TRAINING",
+            "subtitle": "Attending Training in",
+            "subjects": [
+                "web0 : I worked on a project containing Html5, Css and Js with a custom API as JSon file that read data from an Excel file using Heroku and pushed this project on Github to deploy it",
+                "web1 : Worked on a project using Angular with TypeScript using components containing a rooting system"
+            ]
+        },
+        {
+            "heading": "COURSES",
+            "subtitle": "Attending Courses in",
+            "subjects": [
+                "I'm currently studying a course on Udemy about AIML, which teaches how to create and use chatbots using artificial intelligence",
+                "I'm currently studying a course on Udemy about Flutter, which teaches how to create mobile apps for both iOS and Android devices"
+            ]
+        }
+    ]
+}

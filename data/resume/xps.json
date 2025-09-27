@@ -1,0 +1,68 @@
+{
+    "heading": "Professional Experience",
+    "xps": [
+        {
+            "at": "Sahara Group",
+            "periods": [
+                {
+                    "duration": "2023-2024",
+                    "journey": [
+                        {
+                            "position": "Team Lead Frontend Odoo Developer",
+                            "tasks": [
+                                "Worked on Odoo 16-17 ERP System as frontend developer.",
+                                "Create controller using Python in Odoo.",
+                                "Create views in odoo using xml, html, css, js and Jquery.",
+                                "Work at the same project with my team."
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "duration": "2022-2022",
+                    "journey": [
+                        {
+                            "position": "Frontend Odoo Developer",
+                            "tasks": [
+                                "Worked on Odoo 15-16 ERP System as frontend developer.",
+                                "Learned Python to create controller in Odoo.",
+                                "Learned how to use github to clone , push projects to save them and to work on the same project with my team."
+                            ]
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "at": "NavyBits",
+            "periods": [
+                {
+                    "duration": "2021-2022",
+                    "journey": [
+                        {
+                            "position": "Web Developer",
+                            "tasks": [
+                                "Worked on a Shopify project and learned liquid language to use custom code in Shopify",
+                                "Learned Laravel and how to use mvc ,creating views and learning how to use dynamic data.",
+                                "Learned how to use github to clone , push projects to save them and to work on the same project with my team."
+                            ]
+                        }
+                    ]
+                },
+                {
+                    "duration": "2020-2021",
+                    "journey": [
+                        {
+                            "position": "Odoo Frontend Developer",
+                            "tasks": [
+                                "Odoo Frontend developer, designing and developing Odoo websites and snippets.",
+                                "Odoo developer, designing and developing odoo addons, projects, products and interfaces (new module and customization).",
+                                "Interact with customers and provide guidance with odoo Website Design."
+                            ]
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

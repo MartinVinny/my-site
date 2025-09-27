@@ -1,0 +1,33 @@
+{
+    "intro": "Distinctive leadership and team work skills. Punctual and reliable. Eager to learn and to develop own and others skills. Possesses high sense of responsibility and commitment.",
+    "groups": [
+        [
+            {
+                "label": "HTML",
+                "value": "100"
+            },
+            {
+                "label": "CSS",
+                "value": "90"
+            },
+            {
+                "label": "Javascript",
+                "value": "75"
+            }
+        ],
+        [
+            {
+                "label": "Node js",
+                "value": "50"
+            },
+            {
+                "label": "WordPress",
+                "value": "70"
+            },
+            {
+                "label": "ODOO Frontend developer",
+                "value": "50"
+            }
+        ]
+    ]
+}
